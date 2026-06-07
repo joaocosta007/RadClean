@@ -1,0 +1,29 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+# Banco local
+backend/radclean.db
+*.sqlite3
+*.db-journal
+
+# Ambientes
+.env
+.env.local
+backend/.env
+backend/.env.local
+
+# IDE/Sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
