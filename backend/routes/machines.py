@@ -1,4 +1,5 @@
 from __future__ import annotations
+from typing import List, Optional
 
 from datetime import date as Date
 
@@ -14,8 +15,8 @@ from ..services.schedule_service import available_slots_count, build_schedule
 router = APIRouter(tags=["Máquinas e horários"])
 
 
-@router.get("/api/maquinas", response_model=list[MachineOut])
-def list_machines(data: Date | None = Query(default=None), db: Session = Depends(get_db)) -> list[dict]:
+@router.get("/api/maquinas", response_model=List[MachineOut])
+def list_machines(data: Optional[Date] = Query(default=None), db: Session = Depends(get_db)) -> List[dict]:
     selected_date = data or Date.today()
     machines = db.query(Machine).order_by(Machine.tipo.asc(), Machine.id.asc()).all()
 

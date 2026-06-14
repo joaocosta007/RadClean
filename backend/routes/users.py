@@ -1,4 +1,5 @@
 from __future__ import annotations
+from typing import List, Optional
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import func
@@ -45,7 +46,7 @@ def get_profile(current_user: User = Depends(get_current_user), db: Session = De
 
 
 @router.get("/api/usuarios/historico")
-def get_history(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> list[dict]:
+def get_history(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> List[dict]:
     bookings = (
         db.query(Booking)
         .filter(Booking.usuario_id == current_user.id)

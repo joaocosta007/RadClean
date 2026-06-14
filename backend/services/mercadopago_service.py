@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from typing import Any
+from typing import Any, List, Optional
 
 from ..models import Booking, User
 
@@ -78,7 +78,7 @@ class MercadoPagoService:
             "raw": body,
         }
 
-    def get_payment(self, payment_id: str) -> dict[str, Any] | None:
+    def get_payment(self, payment_id: str) -> Optional[dict]:
         if self.mock_mode or payment_id.startswith("mock-"):
             return None
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, time
+from typing import Optional
 
 from sqlalchemy import Date, DateTime, Float, ForeignKey, String, Time
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -40,8 +41,8 @@ class Booking(Base):
     horario: Mapped[time] = mapped_column(Time, nullable=False)
     valor: Mapped[float] = mapped_column(Float, default=8.0, nullable=False)
     status: Mapped[str] = mapped_column(String(30), default="Pendente", index=True, nullable=False)
-    pagamento_id: Mapped[str | None] = mapped_column(String(120), unique=True, nullable=True)
-    qr_code: Mapped[str | None] = mapped_column(String(2048), nullable=True)
+    pagamento_id: Mapped[Optional[str]] = mapped_column(String(120), unique=True, nullable=True)
+    qr_code: Mapped[Optional[str]] = mapped_column(String(2048), nullable=True)
     criado_em: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
 
     usuario: Mapped[User] = relationship(back_populates="agendamentos")

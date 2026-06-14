@@ -1,4 +1,5 @@
 from __future__ import annotations
+from typing import List, Optional
 
 from datetime import date, datetime, time
 
@@ -44,10 +45,10 @@ def get_reserved_slots(db: Session, machine_id: int, selected_date: date) -> set
     return {slot_label(booking.horario) for booking in bookings}
 
 
-def build_schedule(db: Session, machine_id: int, selected_date: date) -> dict[str, list[dict[str, str | bool | None]]]:
+def build_schedule(db: Session, machine_id: int, selected_date: date) -> dict[str, list[dict]]:
     reserved_slots = get_reserved_slots(db, machine_id, selected_date)
 
-    def build_slot(slot: str) -> dict[str, str | bool | None]:
+    def build_slot(slot: str) -> dict:
         if slot in reserved_slots:
             return {"time": slot, "available": False, "reason": "Reservado"}
         if is_past_slot(selected_date, slot):

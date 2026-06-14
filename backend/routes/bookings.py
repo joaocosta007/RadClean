@@ -1,4 +1,5 @@
 from __future__ import annotations
+from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
@@ -52,11 +53,11 @@ def create_booking(
     return serialize_booking(booking)
 
 
-@router.get("/api/agendamentos", response_model=list[BookingOut])
+@router.get("/api/agendamentos", response_model=List[BookingOut])
 def list_my_bookings(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
-) -> list[dict]:
+) -> List[dict]:
     bookings = (
         db.query(Booking)
         .filter(Booking.usuario_id == current_user.id)

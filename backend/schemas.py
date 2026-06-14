@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime
+from typing import List, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -42,7 +43,7 @@ class MachineOut(BaseModel):
 class ScheduleSlot(BaseModel):
     time: str
     available: bool
-    reason: str | None = None
+    reason: Optional[str] = None
 
 
 class ScheduleResponse(BaseModel):
@@ -72,14 +73,14 @@ class BookingOut(BaseModel):
     horario: str
     valor: float
     status: str
-    pagamento_id: str | None = None
+    pagamento_id: Optional[str] = None
     criado_em: datetime
 
 
 class PaymentPixResponse(BaseModel):
     booking_id: int
     status: str
-    payment_id: str | None
+    payment_id: Optional[str]
     qr_code_base64: str
     qr_code: str
     mock: bool = False

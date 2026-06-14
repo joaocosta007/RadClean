@@ -1,4 +1,5 @@
 from __future__ import annotations
+from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
@@ -58,7 +59,7 @@ def create_pix_payment(
     }
 
 
-async def _extract_payment_id(request: Request) -> str | None:
+async def _extract_payment_id(request: Request) -> Optional[str]:
     query_payment_id = request.query_params.get("id") or request.query_params.get("data.id")
     if query_payment_id:
         return query_payment_id
@@ -79,7 +80,7 @@ async def _extract_payment_id(request: Request) -> str | None:
     return None
 
 
-def _update_booking_from_payment(db: Session, payment: dict) -> Booking | None:
+def _update_booking_from_payment(db: Session, payment: dict) -> Optional[Booking]:
     payment_id = str(payment.get("id"))
     external_reference = payment.get("external_reference")
     mp_status = payment.get("status")
